@@ -11,7 +11,18 @@ export function DetalheTarefa() {
 
     const buscarTarefa = async () => {
         try {
-            const resposta = await api.get(`/tarefas/${id}`);
+
+            const tokenLogin = await localStorage.getItem('token')
+            if (!tokenLogin) return;
+
+            const header = {
+                headers: {
+                    Authorization: `Bearer ${tokenLogin}`
+                }
+            };
+
+            const resposta = await api.get(`/tarefas/${id}`, header);
+
             setTarefas(resposta.data.tarefa);
             console.log(resposta.data);
         } catch (error) {
@@ -29,7 +40,9 @@ export function DetalheTarefa() {
             <header>
                 <h1>{tarefas.titulo}</h1>
             </header>
-            <p>Responsavel: {tarefas.responsavel?.nome || " "}</p>
+            <p>Responsavel: {tarefas.responsavel?.nome || "Nome não Informado"}</p>
+            <p>Descricao: {tarefas.responsavel?.descricao || "Descrição não Informado"}</p>
+            <p>COntinuar.....</p>
         </section>
     )
 }

@@ -7,7 +7,7 @@ export function Menu() {
             <ul>
                 <li><Link to="/">Home</Link></li>
                 <li><Link to="/tarefas">Tarefas</Link></li>
-                <li><Link to="/responsaveis">Responsável</Link></li>
+                <li><Link to="/responsaveis">Responsáveis</Link></li>
                 <li><Link to="/perfil">Perfil</Link></li>
             </ul>
         </nav>

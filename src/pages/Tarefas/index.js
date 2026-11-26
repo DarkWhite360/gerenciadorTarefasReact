@@ -11,7 +11,18 @@ export function Tarefas() {
 
     const buscarTarefa = async () => {
         try {
-            const resposta = await api.get("/tarefas");
+
+            const tokenLogin = await localStorage.getItem('token')
+            if (!tokenLogin) return;
+
+            const header = {
+                headers: {
+                    Authorization: `Bearer ${tokenLogin}`
+                }
+            };
+
+            const resposta = await api.get("/tarefas", header);
+
             setTarefas(resposta.data);
             console.log(resposta.data);
         } catch (error) {
@@ -43,7 +54,7 @@ export function Tarefas() {
                                 <tr key={item.id}>
                                     <td>{item.id}</td>
                                     <td>{item.titulo}</td>
-                                    <td>{item.responsavel.nome}</td>
+                                    <td>{item.responsavel?.nome}</td>
                                     <td>{item.status}</td>
                                     <td>
                                         <Link to={`/detalheTarefa/${item.id} `} >[VISUALIZAR]</Link>
