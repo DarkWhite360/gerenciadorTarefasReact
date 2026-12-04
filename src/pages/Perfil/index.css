@@ -1,0 +1,202 @@
+
+.sectionPerfil {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: #f2f4f7;
+}
+
+.headerPerfil {
+    margin-bottom: 25px;
+}
+
+.headerPerfil h1 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 28px;
+}
+
+.headerPerfil p {
+    margin: 8px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.cardPerfil {
+    max-width: 900px;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.cabecalhoCardPerfil {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.avatarPerfil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    color: #ffffff;
+    background-color: #2563eb;
+    border-radius: 50%;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.identificacaoPerfil {
+    flex: 1;
+    min-width: 0;
+}
+
+.identificacaoPerfil h2 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 21px;
+}
+
+.identificacaoPerfil p {
+    margin: 6px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.badgeStatusPerfil {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.statusAtivoPerfil {
+    color: #166534;
+    background-color: #dcfce7;
+}
+
+.statusInativoPerfil {
+    color: #991b1b;
+    background-color: #fee2e2;
+}
+
+.secaoInformacoesPerfil {
+    margin-top: 28px;
+}
+
+.secaoInformacoesPerfil h3 {
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    color: #374151;
+    font-size: 17px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.gradeInformacoesPerfil {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 30px;
+}
+
+.campoPerfil {
+    min-width: 0;
+}
+
+.campoPerfil span {
+    display: block;
+    margin-bottom: 8px;
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campoPerfil p {
+    margin: 0;
+    color: #374151;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.acoesPerfil {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.botaoSairPerfil {
+    padding: 11px 20px;
+    color: #ffffff;
+    background-color: #dc2626;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.botaoSairPerfil:hover {
+    background-color: #b91c1c;
+}
+
+.mensagemPerfil {
+    max-width: 600px;
+}
+
+.mensagemPerfil p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .sectionPerfil {
+        padding: 18px;
+    }
+
+    .headerPerfil h1 {
+        font-size: 24px;
+    }
+
+    .cardPerfil {
+        padding: 20px;
+    }
+
+    .cabecalhoCardPerfil {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .identificacaoPerfil {
+        flex-basis: calc(100% - 85px);
+    }
+
+    .badgeStatusPerfil {
+        margin-left: 83px;
+    }
+
+    .gradeInformacoesPerfil {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .acoesPerfil {
+        justify-content: stretch;
+    }
+
+    .botaoSairPerfil {
+        width: 100%;
+    }
+}

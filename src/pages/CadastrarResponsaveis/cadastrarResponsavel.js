@@ -19,7 +19,7 @@ export function CadastrarResponsavel() {
 
     const [carregando, setCarregando] = useState(false);
 
-    // Configuração do cabeçalho de autenticação
+
     const obterHeader = () => {
 
         const tokenLogin = localStorage.getItem('token');
@@ -33,7 +33,6 @@ export function CadastrarResponsavel() {
         };
     };
 
-    // Validação do token
     useEffect(() => {
 
         const tokenLogin = localStorage.getItem('token');
@@ -45,7 +44,6 @@ export function CadastrarResponsavel() {
 
     }, [navigate]);
 
-    // Método para cadastrar responsável
     const cadastrarResponsavel = async (e) => {
 
         e.preventDefault();
@@ -86,12 +84,8 @@ export function CadastrarResponsavel() {
 
             console.log("Sucesso:", resposta.data);
 
-            alert(
-                resposta.data.mensagem ||
-                "Responsável cadastrado com sucesso!"
-            );
+            alert(resposta.data.mensagem || "Responsável cadastrado com sucesso!");
 
-            // Limpar formulário
             setNome('');
             setEmail('');
             setSenha('');
@@ -101,17 +95,13 @@ export function CadastrarResponsavel() {
             setStatus('');
             setDepartamento('');
 
-            // Retornar para a listagem
             navigate("/responsaveis");
 
         } catch (error) {
 
             console.error("Erro ao cadastrar responsável:", error);
 
-            alert(
-                error.response?.data?.mensagem ||
-                "Não foi possível cadastrar o responsável."
-            );
+            alert(error.response?.data?.mensagem || "Não foi possível cadastrar o responsável.");
 
         } finally {
 
@@ -124,118 +114,161 @@ export function CadastrarResponsavel() {
 
         <section className="sectionCadastrarResponsavel">
 
-            <header>
-                <h1>Formulário para Cadastro de Responsáveis</h1>
+            <header className="headerCadastrarResponsavel">
+                <div>
+                    <h1>Novo Responsável</h1>
+                    <p>Preencha os dados para cadastrar um novo responsável.</p>
+                </div>
             </header>
 
-            <div>
+            <div className="cardCadastrarResponsavel">
 
                 <form onSubmit={cadastrarResponsavel}>
 
-                    <label>Nome:</label>
+                    <div className="grupoCamposResponsavel">
 
-                    <input
-                        type="text"
-                        placeholder="Informe o nome completo"
-                        value={nome}
-                        onChange={e => setNome(e.target.value)}
-                        required
-                    />
+                        <h2>Informações pessoais</h2>
 
-                    <label>E-mail:</label>
+                        <div className="gradeFormularioResponsavel">
 
-                    <input
-                        type="email"
-                        placeholder="Informe o e-mail"
-                        value={email}
-                        onChange={e => setEmail(e.target.value)}
-                        required
-                    />
+                            <div className="campoResponsavel campoResponsavelCompleto">
+                                <label>Nome completo *</label>
+                                <input
+                                    type="text"
+                                    placeholder="Informe o nome completo"
+                                    value={nome}
+                                    onChange={e => setNome(e.target.value)}
+                                    required
+                                />
+                            </div>
 
-                    <label>Senha:</label>
+                            <div className="campoResponsavel">
+                                <label>E-mail *</label>
+                                <input
+                                    type="email"
+                                    placeholder="Informe o e-mail"
+                                    value={email}
+                                    onChange={e => setEmail(e.target.value)}
+                                    required
+                                />
+                            </div>
 
-                    <input
-                        type="password"
-                        placeholder="Informe a senha"
-                        value={senha}
-                        onChange={e => setSenha(e.target.value)}
-                        required
-                    />
+                            <div className="campoResponsavel">
+                                <label>Telefone</label>
+                                <input
+                                    type="text"
+                                    placeholder="Informe o telefone"
+                                    value={telefone}
+                                    onChange={e => setTelefone(e.target.value)}
+                                />
+                            </div>
 
-                    <label>Confirmar senha:</label>
+                            <div className="campoResponsavel">
+                                <label>Senha *</label>
+                                <input
+                                    type="password"
+                                    placeholder="Informe a senha"
+                                    value={senha}
+                                    onChange={e => setSenha(e.target.value)}
+                                    required
+                                />
+                            </div>
 
-                    <input
-                        type="password"
-                        placeholder="Confirme a senha"
-                        value={confirmarSenha}
-                        onChange={e => setConfirmarSenha(e.target.value)}
-                        required
-                    />
+                            <div className="campoResponsavel">
+                                <label>Confirmar senha *</label>
+                                <input
+                                    type="password"
+                                    placeholder="Confirme a senha"
+                                    value={confirmarSenha}
+                                    onChange={e => setConfirmarSenha(e.target.value)}
+                                    required
+                                />
+                            </div>
 
-                    <label>Telefone:</label>
+                        </div>
 
-                    <input
-                        type="text"
-                        placeholder="Informe o telefone"
-                        value={telefone}
-                        onChange={e => setTelefone(e.target.value)}
-                    />
+                    </div>
 
-                    <label>Cargo:</label>
+                    <div className="grupoCamposResponsavel">
 
-                    <select
-                        value={cargo}
-                        onChange={e => setCargo(e.target.value)}
-                    >
+                        <h2>Informações profissionais</h2>
 
-                        <option value="">Selecione um cargo</option>
-                        <option value="DEV_BACKEND">Desenvolvedor Backend</option>
-                        <option value="DEV_FRONTEND">Desenvolvedor Frontend</option>
-                        <option value="MANAGER">Gerente</option>
-                        <option value="QA">QA</option>
-                        <option value="OUTRO">Outro</option>
+                        <div className="gradeFormularioResponsavel">
 
-                    </select>
+                            <div className="campoResponsavel">
+                                <label>Cargo</label>
+                                <select
+                                    value={cargo}
+                                    onChange={e => setCargo(e.target.value)}
+                                >
+                                    <option value="">Selecione um cargo</option>
+                                    <option value="DEV_BACKEND">Desenvolvedor Backend</option>
+                                    <option value="DEV_FRONTEND">Desenvolvedor Frontend</option>
+                                    <option value="MANAGER">Gerente</option>
+                                    <option value="QA">QA</option>
+                                    <option value="OUTRO">Outro</option>
+                                </select>
+                            </div>
 
-                    <label>Status:</label>
+                            <div className="campoResponsavel">
+                                <label>Departamento</label>
+                                <select
+                                    value={departamento}
+                                    onChange={e => setDepartamento(e.target.value)}
+                                >
+                                    <option value="">Selecione o departamento</option>
+                                    <option value="TI">TI</option>
+                                    <option value="FINANCEIRO">Financeiro</option>
+                                    <option value="RH">Recursos Humanos</option>
+                                    <option value="ADMINISTRATIVO">Administrativo</option>
+                                    <option value="OUTRO">Outro</option>
+                                </select>
+                            </div>
 
-                    <select
-                        value={status}
-                        onChange={e => setStatus(e.target.value)}
-                    >
+                            <div className="campoResponsavel">
+                                <label>Status</label>
+                                <select
+                                    value={status}
+                                    onChange={e => setStatus(e.target.value)}
+                                >
+                                    <option value="">Selecione o status</option>
+                                    <option value="ATIVO">Ativo</option>
+                                    <option value="INATIVO">Inativo</option>
+                                </select>
+                            </div>
 
-                        <option value="">Selecione o status</option>
-                        <option value="ATIVO">Ativo</option>
-                        <option value="INATIVO">Inativo</option>
+                        </div>
 
-                    </select>
+                    </div>
 
-                    <label>Departamento:</label>
+                    <div className="acoesCadastrarResponsavel">
 
-                    <select
-                        value={departamento}
-                        onChange={e => setDepartamento(e.target.value)}
-                    >
+                        <button
+                            type="button"
+                            className="botaoCancelarResponsavel"
+                            onClick={() => navigate("/responsaveis")}
+                            disabled={carregando}
+                        >
+                            Cancelar
+                        </button>
 
-                        <option value="">Selecione o departamento</option>
-                        <option value="TI">TI</option>
-                        <option value="FINANCEIRO">Financeiro</option>
-                        <option value="RH">Recursos Humanos</option>
-                        <option value="ADMINISTRATIVO">Administrativo</option>
-                        <option value="OUTRO">Outro</option>
+                        <button
+                            type="submit"
+                            className="botaoSalvarResponsavel"
+                            disabled={carregando}
+                        >
+                            {carregando ? "Salvando..." : "Cadastrar responsável"}
+                        </button>
 
-                    </select>
-
-                    <button
-                        type="submit"
-                        disabled={carregando}
-                    >
-                        {carregando ? "Salvando..." : "Salvar"}
-                    </button>
+                    </div>
 
                 </form>
 
             </div>
+
+            <p className="legendaCamposResponsavel">
+                * Campos obrigatórios
+            </p>
 
         </section>
     );

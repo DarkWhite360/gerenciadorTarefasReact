@@ -1,0 +1,143 @@
+
+.sectionLogin {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 25px;
+    box-sizing: border-box;
+    background-color: #f2f4f7;
+}
+
+.cardLogin {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.cabecalhoLogin {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.logoLogin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    color: #ffffff;
+    background-color: #2563eb;
+    border-radius: 15px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.cabecalhoLogin h1 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 23px;
+}
+
+.cabecalhoLogin p {
+    margin: 10px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.cardLogin form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.campoLogin {
+    display: flex;
+    flex-direction: column;
+}
+
+.campoLogin label {
+    margin-bottom: 8px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campoLogin input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    color: #374151;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campoLogin input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.campoLogin input::placeholder {
+    color: #9ca3af;
+}
+
+.botaoLogin {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    color: #ffffff;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.botaoLogin:hover {
+    background-color: #1d4ed8;
+}
+
+.botaoLogin:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.rodapeLogin {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.rodapeLogin p {
+    margin: 0;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .sectionLogin {
+        padding: 15px;
+    }
+
+    .cardLogin {
+        padding: 25px 20px;
+    }
+
+    .cabecalhoLogin h1 {
+        font-size: 21px;
+    }
+}

@@ -1,0 +1,168 @@
+
+.sectionCadastrarResponsavel {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: #f2f4f7;
+}
+
+.headerCadastrarResponsavel {
+    margin-bottom: 25px;
+}
+
+.headerCadastrarResponsavel h1 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 28px;
+}
+
+.headerCadastrarResponsavel p {
+    margin: 8px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.cardCadastrarResponsavel {
+    max-width: 1000px;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.grupoCamposResponsavel {
+    margin-bottom: 30px;
+}
+
+.grupoCamposResponsavel h2 {
+    margin: 0 0 22px;
+    padding-bottom: 12px;
+    color: #374151;
+    font-size: 17px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.gradeFormularioResponsavel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.campoResponsavel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.campoResponsavelCompleto {
+    grid-column: 1 / -1;
+}
+
+.campoResponsavel label {
+    margin-bottom: 8px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campoResponsavel input,
+.campoResponsavel select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    color: #374151;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campoResponsavel input:focus,
+.campoResponsavel select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.campoResponsavel input::placeholder {
+    color: #9ca3af;
+}
+
+.acoesCadastrarResponsavel {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.acoesCadastrarResponsavel button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.botaoCancelarResponsavel {
+    color: #374151;
+    background-color: #e5e7eb;
+}
+
+.botaoCancelarResponsavel:hover {
+    background-color: #d1d5db;
+}
+
+.botaoSalvarResponsavel {
+    color: #ffffff;
+    background-color: #2563eb;
+}
+
+.botaoSalvarResponsavel:hover {
+    background-color: #1d4ed8;
+}
+
+.acoesCadastrarResponsavel button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.legendaCamposResponsavel {
+    max-width: 1000px;
+    margin-top: 12px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .sectionCadastrarResponsavel {
+        padding: 18px;
+    }
+
+    .headerCadastrarResponsavel h1 {
+        font-size: 24px;
+    }
+
+    .cardCadastrarResponsavel {
+        padding: 20px;
+    }
+
+    .gradeFormularioResponsavel {
+        grid-template-columns: 1fr;
+    }
+
+    .campoResponsavelCompleto {
+        grid-column: auto;
+    }
+
+    .acoesCadastrarResponsavel {
+        flex-direction: column-reverse;
+    }
+
+    .acoesCadastrarResponsavel button {
+        width: 100%;
+    }
+}

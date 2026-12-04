@@ -1,0 +1,291 @@
+
+.sectionDetalheResponsavel {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: #f2f4f7;
+}
+
+.headerDetalheResponsavel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.headerDetalheResponsavel h1 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 28px;
+}
+
+.headerDetalheResponsavel p {
+    margin: 8px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.cardDetalheResponsavel {
+    max-width: 1000px;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.tituloCardResponsavel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.identificadorResponsavel {
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tituloCardResponsavel h2 {
+    margin: 8px 0 0;
+    color: #1f2937;
+    font-size: 23px;
+}
+
+.badgeStatusResponsavel {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.statusAtivoDetalheResponsavel {
+    color: #166534;
+    background-color: #dcfce7;
+}
+
+.statusInativoDetalheResponsavel {
+    color: #991b1b;
+    background-color: #fee2e2;
+}
+
+.gradeDetalheResponsavel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 35px;
+}
+
+.campoDetalheResponsavel {
+    min-width: 0;
+}
+
+.campoDetalheResponsavel span {
+    display: block;
+    margin-bottom: 8px;
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campoDetalheResponsavel p {
+    margin: 0;
+    color: #374151;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.secaoTarefasResponsavel {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.cabecalhoTarefasResponsavel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.cabecalhoTarefasResponsavel h2 {
+    margin: 0;
+    color: #374151;
+    font-size: 18px;
+}
+
+.contadorTarefasResponsavel {
+    padding: 5px 10px;
+    color: #1d4ed8;
+    background-color: #dbeafe;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.listaTarefasResponsavel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.itemTarefaResponsavel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.tituloTarefaResponsavel {
+    display: block;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.idTarefaResponsavel {
+    display: block;
+    margin-top: 5px;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.badgeStatusTarefaResponsavel {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tarefaConcluidaResponsavel {
+    color: #166534;
+    background-color: #dcfce7;
+}
+
+.tarefaAndamentoResponsavel {
+    color: #1d4ed8;
+    background-color: #dbeafe;
+}
+
+.tarefaPendenteResponsavel {
+    color: #92400e;
+    background-color: #fef3c7;
+}
+
+.semTarefasResponsavel {
+    margin: 0;
+    padding: 18px;
+    color: #6b7280;
+    background-color: #f9fafb;
+    border: 1px dashed #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.acoesDetalheResponsavel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.botaoVoltarDetalheResponsavel,
+.botaoEditarDetalheResponsavel {
+    display: inline-block;
+    padding: 10px 17px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.botaoVoltarDetalheResponsavel {
+    color: #374151;
+    background-color: #e5e7eb;
+}
+
+.botaoVoltarDetalheResponsavel:hover {
+    background-color: #d1d5db;
+}
+
+.botaoEditarDetalheResponsavel {
+    color: #ffffff;
+    background-color: #2563eb;
+}
+
+.botaoEditarDetalheResponsavel:hover {
+    background-color: #1d4ed8;
+}
+
+.linkVoltarDetalheResponsavel {
+    color: #6b7280;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.linkVoltarDetalheResponsavel:hover {
+    color: #2563eb;
+}
+
+@media (max-width: 650px) {
+    .sectionDetalheResponsavel {
+        padding: 18px;
+    }
+
+    .headerDetalheResponsavel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .headerDetalheResponsavel h1 {
+        font-size: 24px;
+    }
+
+    .cardDetalheResponsavel {
+        padding: 20px;
+    }
+
+    .tituloCardResponsavel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .gradeDetalheResponsavel {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cabecalhoTarefasResponsavel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .itemTarefaResponsavel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .acoesDetalheResponsavel {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+

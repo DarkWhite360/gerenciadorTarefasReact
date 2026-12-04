@@ -1,0 +1,162 @@
+
+.sectionEditarTarefa {
+    width: 90%;
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+.headerEditarTarefa {
+    margin-bottom: 25px;
+}
+
+.headerEditarTarefa h1 {
+    color: #2563eb;
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.headerEditarTarefa p {
+    color: #777;
+    margin: 0;
+}
+
+.cardFormularioEditar {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.cardFormularioEditar form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.campoEditar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campoEditar label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campoEditar input,
+.campoEditar textarea,
+.campoEditar select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: white;
+    color: #334155;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campoEditar input:focus,
+.campoEditar textarea:focus,
+.campoEditar select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.campoEditar textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.campoEditarCompleto {
+    width: 100%;
+}
+
+.gradeCamposEditar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.observacaoEditar {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+.acoesFormularioEditar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.acoesFormularioEditar button,
+.btnVoltarEditar {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btnCancelarEditar,
+.btnVoltarEditar {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.btnCancelarEditar:hover,
+.btnVoltarEditar:hover {
+    background-color: #e2e8f0;
+}
+
+.btnSalvarEditar {
+    background-color: #2563eb;
+    color: white;
+}
+
+.btnSalvarEditar:hover {
+    background-color: #1d4ed8;
+}
+
+.btnSalvarEditar:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    .sectionEditarTarefa {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .cardFormularioEditar {
+        padding: 20px 15px;
+    }
+
+    .gradeCamposEditar {
+        grid-template-columns: 1fr;
+    }
+
+    .acoesFormularioEditar {
+        flex-direction: column-reverse;
+    }
+
+    .acoesFormularioEditar button {
+        width: 100%;
+    }
+
+}

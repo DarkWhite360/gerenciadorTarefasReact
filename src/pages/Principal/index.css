@@ -1,0 +1,153 @@
+
+.sectionHome {
+    padding: 25px;
+    background-color: #f2f4f7;
+    min-height: 80vh;
+}
+
+.headerHome {
+    margin-bottom: 25px;
+}
+
+.headerHome h1 {
+    color: #2563eb;
+    margin-bottom: 5px;
+}
+
+.headerHome p {
+    color: #666;
+}
+
+.gridIndicadores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.cardIndicador {
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.cardIndicador h2 {
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.cardIndicador p {
+    margin: 0;
+    color: #555;
+    font-weight: 500;
+}
+
+.atribuidas {
+    border-left: 5px solid #eab308;
+}
+
+.atribuidas h2 {
+    color: #ca8a04;
+}
+
+.concluidas {
+    border-left: 5px solid #16a34a;
+}
+
+.concluidas h2 {
+    color: #16a34a;
+}
+
+.pendentes {
+    border-left: 5px solid #dc2626;
+}
+
+.pendentes h2 {
+    color: #dc2626;
+}
+
+.andamento {
+    border-left: 5px solid #2563eb;
+}
+
+.andamento h2 {
+    color: #2563eb;
+}
+
+.listasDashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cardListaTarefas {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.cardListaTarefas h2 {
+    color: #333;
+    margin-top: 0;
+}
+
+.quantidadeTarefas {
+    color: #777;
+    font-size: 14px;
+}
+
+.cardListaTarefas ul {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0;
+}
+
+.cardListaTarefas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cardListaTarefas li:last-child {
+    border-bottom: none;
+}
+
+.cardListaTarefas li span {
+    color: #333;
+    font-weight: 500;
+}
+
+.cardListaTarefas li small {
+    color: #777;
+    white-space: nowrap;
+}
+
+.mensagemVazia {
+    color: #888;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+
+    .sectionHome {
+        padding: 15px;
+    }
+
+    .gridIndicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .cardListaTarefas li {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}

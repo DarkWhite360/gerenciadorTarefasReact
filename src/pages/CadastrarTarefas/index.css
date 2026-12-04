@@ -1,0 +1,158 @@
+
+.sectionCadastroTarefa {
+    width: 90%;
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+.headerCadastroTarefa {
+    margin-bottom: 25px;
+}
+
+.headerCadastroTarefa h1 {
+    color: #2563eb;
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.headerCadastroTarefa p {
+    color: #777;
+    margin: 0;
+}
+
+.cardFormularioTarefa {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.cardFormularioTarefa form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.campoFormulario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campoFormulario label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campoFormulario input,
+.campoFormulario textarea,
+.campoFormulario select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campoFormulario input:focus,
+.campoFormulario textarea:focus,
+.campoFormulario select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.campoFormulario textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.campoCompleto {
+    width: 100%;
+}
+
+.gradeCamposTarefa {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.observacaoCampos {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+.acoesFormularioTarefa {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.acoesFormularioTarefa button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btnCancelarTarefa {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.btnCancelarTarefa:hover {
+    background-color: #e2e8f0;
+}
+
+.btnSalvarTarefa {
+    background-color: #2563eb;
+    color: white;
+}
+
+.btnSalvarTarefa:hover {
+    background-color: #1d4ed8;
+}
+
+.btnSalvarTarefa:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    .sectionCadastroTarefa {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .cardFormularioTarefa {
+        padding: 20px 15px;
+    }
+
+    .gradeCamposTarefa {
+        grid-template-columns: 1fr;
+    }
+
+    .acoesFormularioTarefa {
+        flex-direction: column-reverse;
+    }
+
+    .acoesFormularioTarefa button {
+        width: 100%;
+    }
+
+}

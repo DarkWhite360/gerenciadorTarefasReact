@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 import api from "../../services/api";
@@ -7,23 +6,21 @@ import "./index.css";
 export function EditarTarefa() {
 
     const { id } = useParams();
-
     const location = useLocation();
-
     const navigate = useNavigate();
 
-    // Recupera os dados enviados pela listagem
     const tarefa = location.state?.tarefa;
 
-    // Estados dos campos
     const [titulo, setTitulo] = useState(tarefa?.titulo || '');
     const [descricao, setDescricao] = useState(tarefa?.descricao || '');
     const [observacao, setObservacao] = useState(tarefa?.observacao || '');
     const [preco, setPreco] = useState(tarefa?.preco ?? '');
     const [prioridade, setPrioridade] = useState(tarefa?.prioridade || '');
+
     const [dataLimite, setDataLimite] = useState(
         tarefa?.dataLimite ? tarefa.dataLimite.slice(0, 10) : ''
     );
+
     const [status, setStatus] = useState(tarefa?.status || 'PENDENTE');
 
     const [responsavel, setResponsavel] = useState(
@@ -33,7 +30,6 @@ export function EditarTarefa() {
     const [responsaveis, setResponsaveis] = useState([]);
     const [carregando, setCarregando] = useState(false);
 
-    // Configuração do cabeçalho de autenticação
     const obterHeader = () => {
 
         const tokenLogin = localStorage.getItem('token');
@@ -47,7 +43,6 @@ export function EditarTarefa() {
         };
     };
 
-    // Validação do token e busca dos responsáveis
     useEffect(() => {
 
         const carregarResponsaveis = async () => {
@@ -70,10 +65,7 @@ export function EditarTarefa() {
 
                 console.error("Erro ao buscar responsáveis:", error);
 
-                alert(
-                    error.response?.data?.mensagem ||
-                    "Não foi possível carregar os responsáveis."
-                );
+                alert(error.response?.data?.mensagem || "Não foi possível carregar os responsáveis.");
 
             }
         };
@@ -82,7 +74,6 @@ export function EditarTarefa() {
 
     }, [navigate]);
 
-    // Método para atualizar tarefa
     const atualizarTarefa = async (e) => {
 
         e.preventDefault();
@@ -117,8 +108,6 @@ export function EditarTarefa() {
 
             }, header);
 
-            console.log("Sucesso:", resposta.data);
-
             alert(
                 resposta.data.mensagem ||
                 "Tarefa atualizada com sucesso!"
@@ -130,10 +119,7 @@ export function EditarTarefa() {
 
             console.error("Erro ao atualizar tarefa:", error);
 
-            alert(
-                error.response?.data?.mensagem ||
-                "Não foi possível atualizar a tarefa."
-            );
+            alert(error.response?.data?.mensagem || "Não foi possível atualizar a tarefa.");
 
         } finally {
 
@@ -142,19 +128,22 @@ export function EditarTarefa() {
         }
     };
 
-    // Verifica se os dados da tarefa foram recebidos
     if (!tarefa) {
 
         return (
-            <section>
+            <section className="sectionEditarTarefa">
 
-                <h1>Editar Tarefa</h1>
+                <div className="cardFormularioEditar">
 
-                <p>Não foi possível carregar os dados da tarefa.</p>
+                    <h1>Editar tarefa</h1>
 
-                <Link to="/tarefas">
-                    Voltar para tarefas
-                </Link>
+                    <p>Não foi possível carregar os dados da tarefa.</p>
+
+                    <Link to="/tarefas" className="btnVoltarEditar">
+                        Voltar para tarefas
+                    </Link>
+
+                </div>
 
             </section>
         );
@@ -164,117 +153,184 @@ export function EditarTarefa() {
 
         <section className="sectionEditarTarefa">
 
-            <header>
-                <h1>Editar Tarefa</h1>
+            <header className="headerEditarTarefa">
+
+                <h1>Editar tarefa</h1>
+
+                <p>Atualize as informações e os detalhes da tarefa selecionada.</p>
+
             </header>
 
-            <div>
+            <div className="cardFormularioEditar">
 
                 <form onSubmit={atualizarTarefa}>
 
-                    <label>Título:</label>
+                    <div className="campoEditar campoEditarCompleto">
 
-                    <input
-                        type="text"
-                        value={titulo}
-                        onChange={e => setTitulo(e.target.value)}
-                        required
-                    />
+                        <label htmlFor="titulo">Título da tarefa *</label>
 
-                    <label>Descrição:</label>
+                        <input
+                            id="titulo"
+                            type="text"
+                            placeholder="Informe o título da tarefa"
+                            value={titulo}
+                            onChange={e => setTitulo(e.target.value)}
+                            required
+                        />
 
-                    <textarea
-                        value={descricao}
-                        onChange={e => setDescricao(e.target.value)}
-                        required
-                    />
+                    </div>
 
-                    <label>Observação:</label>
+                    <div className="campoEditar campoEditarCompleto">
 
-                    <textarea
-                        value={observacao}
-                        onChange={e => setObservacao(e.target.value)}
-                    />
+                        <label htmlFor="descricao">Descrição *</label>
 
-                    <label>Preço:</label>
+                        <textarea
+                            id="descricao"
+                            placeholder="Descreva os detalhes da tarefa"
+                            value={descricao}
+                            onChange={e => setDescricao(e.target.value)}
+                            rows="4"
+                            required
+                        />
 
-                    <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        value={preco}
-                        onChange={e => setPreco(e.target.value)}
-                    />
+                    </div>
 
-                    <label>Prioridade:</label>
+                    <div className="campoEditar campoEditarCompleto">
 
-                    <select
-                        value={prioridade}
-                        onChange={e => setPrioridade(e.target.value)}
-                        required
-                    >
-                        <option value="">Selecione a prioridade</option>
-                        <option value="ALTA">Alta</option>
-                        <option value="MÉDIA">Média</option>
-                        <option value="BAIXA">Baixa</option>
-                    </select>
+                        <label htmlFor="observacao">Observações</label>
 
-                    <label>Data Limite:</label>
+                        <textarea
+                            id="observacao"
+                            placeholder="Adicione observações, se necessário"
+                            value={observacao}
+                            onChange={e => setObservacao(e.target.value)}
+                            rows="3"
+                        />
 
-                    <input
-                        type="date"
-                        value={dataLimite}
-                        onChange={e => setDataLimite(e.target.value)}
-                    />
+                    </div>
 
-                    <label>Status:</label>
+                    <div className="gradeCamposEditar">
 
-                    <select
-                        value={status}
-                        onChange={e => setStatus(e.target.value)}
-                        required
-                    >
-                        <option value="PENDENTE">Pendente</option>
-                        <option value="EM_ANDAMENTO">Em andamento</option>
-                        <option value="CONCLUIDO">Concluído</option>
-                    </select>
+                        <div className="campoEditar">
 
-                    <label>Responsável:</label>
+                            <label htmlFor="preco">Preço</label>
 
-                    <select
-                        value={responsavel}
-                        onChange={e => setResponsavel(e.target.value)}
-                        required
-                    >
+                            <input
+                                id="preco"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                placeholder="Ex: 150.00"
+                                value={preco}
+                                onChange={e => setPreco(e.target.value)}
+                            />
 
-                        <option value="">
-                            Selecione um responsável
-                        </option>
+                        </div>
 
-                        {responsaveis.map(item => (
+                        <div className="campoEditar">
 
-                            <option key={item.id} value={item.id}>
-                                {item.nome}
-                            </option>
+                            <label htmlFor="prioridade">Prioridade *</label>
 
-                        ))}
+                            <select
+                                id="prioridade"
+                                value={prioridade}
+                                onChange={e => setPrioridade(e.target.value)}
+                                required
+                            >
+                                <option value="">Selecione a prioridade</option>
+                                <option value="ALTA">Alta</option>
+                                <option value="MÉDIA">Média</option>
+                                <option value="BAIXA">Baixa</option>
+                            </select>
 
-                    </select>
+                        </div>
 
-                    <button
-                        type="submit"
-                        disabled={carregando}
-                    >
-                        {carregando ? "Salvando..." : "Salvar alterações"}
-                    </button>
+                        <div className="campoEditar">
+
+                            <label htmlFor="dataLimite">Data limite</label>
+
+                            <input
+                                id="dataLimite"
+                                type="date"
+                                value={dataLimite}
+                                onChange={e => setDataLimite(e.target.value)}
+                            />
+
+                        </div>
+
+                        <div className="campoEditar">
+
+                            <label htmlFor="status">Status *</label>
+
+                            <select
+                                id="status"
+                                value={status}
+                                onChange={e => setStatus(e.target.value)}
+                                required
+                            >
+                                <option value="PENDENTE">Pendente</option>
+                                <option value="EM_ANDAMENTO">Em andamento</option>
+                                <option value="CONCLUIDO">Concluído</option>
+                            </select>
+
+                        </div>
+
+                        <div className="campoEditar campoEditarCompleto">
+
+                            <label htmlFor="responsavel">Responsável *</label>
+
+                            <select
+                                id="responsavel"
+                                value={responsavel}
+                                onChange={e => setResponsavel(e.target.value)}
+                                required
+                            >
+
+                                <option value="">
+                                    Selecione um responsável
+                                </option>
+
+                                {responsaveis.map(item => (
+
+                                    <option key={item.id} value={item.id}>
+                                        {item.nome}
+                                    </option>
+
+                                ))}
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <p className="observacaoEditar">
+                        * Campos obrigatórios.
+                    </p>
+
+                    <div className="acoesFormularioEditar">
+
+                        <button
+                            type="button"
+                            className="btnCancelarEditar"
+                            onClick={() => navigate("/tarefas")}
+                        >
+                            Cancelar
+                        </button>
+
+                        <button
+                            type="submit"
+                            className="btnSalvarEditar"
+                            disabled={carregando}
+                        >
+                            {carregando ? "Salvando..." : "Salvar alterações"}
+                        </button>
+
+                    </div>
 
                 </form>
 
             </div>
-
-            <Link to="/tarefas">
-                Voltar
-            </Link>
 
         </section>
     );

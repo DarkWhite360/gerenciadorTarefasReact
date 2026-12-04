@@ -1,0 +1,214 @@
+
+.sectionDetalheTarefa {
+    padding: 30px;
+    min-height: 100vh;
+    background-color: #f2f4f7;
+}
+
+.headerDetalheTarefa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.headerDetalheTarefa h1 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 28px;
+}
+
+.headerDetalheTarefa p {
+    margin: 8px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.cardDetalheTarefa {
+    max-width: 1000px;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.tituloCardDetalhe {
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.identificadorTarefa {
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tituloCardDetalhe h2 {
+    margin: 8px 0 0;
+    color: #1f2937;
+    font-size: 23px;
+}
+
+.gradeDetalheTarefa {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 35px;
+}
+
+.campoDetalheTarefa {
+    min-width: 0;
+}
+
+.campoDetalheTarefa > span:first-child {
+    display: block;
+    margin-bottom: 8px;
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campoDetalheTarefa p {
+    margin: 0;
+    color: #374151;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.campoDetalheCompleto {
+    grid-column: 1 / -1;
+    padding-top: 5px;
+}
+
+.badgeDetalhe {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.statusConcluidoDetalhe {
+    color: #166534;
+    background-color: #dcfce7;
+}
+
+.statusAndamentoDetalhe {
+    color: #1d4ed8;
+    background-color: #dbeafe;
+}
+
+.statusPendenteDetalhe {
+    color: #92400e;
+    background-color: #fef3c7;
+}
+
+.prioridadeAltaDetalhe {
+    color: #b91c1c;
+    background-color: #fee2e2;
+}
+
+.prioridadeMediaDetalhe {
+    color: #92400e;
+    background-color: #fef3c7;
+}
+
+.prioridadeBaixaDetalhe {
+    color: #166534;
+    background-color: #dcfce7;
+}
+
+.acoesDetalheTarefa {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.botaoVoltarDetalhe,
+.botaoEditarDetalhe {
+    display: inline-block;
+    padding: 10px 17px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.botaoVoltarDetalhe {
+    color: #374151;
+    background-color: #e5e7eb;
+}
+
+.botaoVoltarDetalhe:hover {
+    background-color: #d1d5db;
+}
+
+.botaoEditarDetalhe {
+    color: #ffffff;
+    background-color: #2563eb;
+}
+
+.botaoEditarDetalhe:hover {
+    background-color: #1d4ed8;
+}
+
+.linkVoltarDetalhe {
+    color: #6b7280;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.linkVoltarDetalhe:hover {
+    color: #2563eb;
+}
+
+.mensagemDetalheTarefa {
+    max-width: 600px;
+}
+
+.mensagemDetalheTarefa p {
+    color: #4b5563;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+    .sectionDetalheTarefa {
+        padding: 18px;
+    }
+
+    .headerDetalheTarefa {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .headerDetalheTarefa h1 {
+        font-size: 24px;
+    }
+
+    .cardDetalheTarefa {
+        padding: 20px;
+    }
+
+    .gradeDetalheTarefa {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .campoDetalheCompleto {
+        grid-column: auto;
+    }
+
+    .acoesDetalheTarefa {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+}

@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./index.css";
@@ -37,7 +38,11 @@ export function CadastrarTarefa() {
 
             const header = obterHeader();
 
-            if (!header) return;
+            if (!header) {
+                alert("Sessão expirada. Faça login novamente.");
+                navigate("/login");
+                return;
+            }
 
             const resposta = await api.get("/responsaveis", header);
 
@@ -49,10 +54,8 @@ export function CadastrarTarefa() {
 
             setResponsaveis([]);
 
-            alert(
-                error.response?.data?.mensagem ||
-                "Não foi possível carregar os responsáveis."
-            );
+            alert( error.response?.data?.mensagem || "Não foi possível carregar os responsáveis.");
+
         }
     };
 
@@ -90,30 +93,15 @@ export function CadastrarTarefa() {
 
             }, header);
 
-            console.log("Sucesso:", resposta.data);
-
             alert(resposta.data.mensagem);
 
-            // Limpar formulário
-            setTitulo('');
-            setDescricao('');
-            setObservacao('');
-            setPreco('');
-            setPrioridade('');
-            setDataLimite('');
-            setResponsavel('');
-
-            // Retornar para a listagem
             navigate("/tarefas");
 
         } catch (error) {
 
             console.error("Erro ao cadastrar tarefa:", error);
 
-            alert(
-                error.response?.data?.mensagem ||
-                "Não foi possível cadastrar a tarefa."
-            );
+            alert( error.response?.data?.mensagem || "Não foi possível cadastrar a tarefa.");
 
         } finally {
 
@@ -128,113 +116,169 @@ export function CadastrarTarefa() {
 
     return (
 
-        <section>
+        <section className="sectionCadastroTarefa">
 
-            <header>
-                <h1>Formulário para Cadastro de Tarefas</h1>
+            <header className="headerCadastroTarefa">
+
+                <h1>Cadastrar tarefa</h1>
+
+                <p>Preencha as informações abaixo para adicionar uma nova tarefa.</p>
+
             </header>
 
-            <div>
+            <div className="cardFormularioTarefa">
 
                 <form onSubmit={cadastrarTarefa}>
 
-                    <label>Título:</label>
+                    <div className="campoFormulario campoCompleto">
 
-                    <input
-                        placeholder="Informe o título da tarefa"
-                        type="text"
-                        value={titulo}
-                        onChange={e => setTitulo(e.target.value)}
-                        required
-                    />
+                        <label htmlFor="titulo">Título da tarefa *</label>
 
-                    <label>Descrição:</label>
+                        <input
+                            id="titulo"
+                            type="text"
+                            placeholder="Informe o título da tarefa"
+                            value={titulo}
+                            onChange={e => setTitulo(e.target.value)}
+                            required
+                        />
 
-                    <textarea
-                        placeholder="Descreva a tarefa"
-                        value={descricao}
-                        onChange={e => setDescricao(e.target.value)}
-                        required
-                    />
+                    </div>
 
-                    <label>Observação:</label>
+                    <div className="campoFormulario campoCompleto">
 
-                    <textarea
-                        placeholder="Observações a serem feitas"
-                        value={observacao}
-                        onChange={e => setObservacao(e.target.value)}
-                    />
+                        <label htmlFor="descricao">Descrição *</label>
 
-                    <label>Preço:</label>
+                        <textarea
+                            id="descricao"
+                            placeholder="Descreva os detalhes da tarefa"
+                            value={descricao}
+                            onChange={e => setDescricao(e.target.value)}
+                            rows="4"
+                            required
+                        />
 
-                    <input
-                        placeholder="Informe o valor: Ex: 0.00"
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        value={preco}
-                        onChange={e => setPreco(e.target.value)}
-                    />
+                    </div>
 
-                    <label>Prioridade:</label>
+                    <div className="campoFormulario campoCompleto">
 
-                    <input
-                        placeholder="Informe a prioridade"
-                        type="text"
-                        value={prioridade}
-                        onChange={e => setPrioridade(e.target.value)}
-                        required
-                    />
+                        <label htmlFor="observacao">Observações</label>
 
-                    <label>Data Limite:</label>
+                        <textarea
+                            id="observacao"
+                            placeholder="Adicione observações, se necessário"
+                            value={observacao}
+                            onChange={e => setObservacao(e.target.value)}
+                            rows="3"
+                        />
 
-                    <input
-                        type="date"
-                        value={dataLimite}
-                        onChange={e => setDataLimite(e.target.value)}
-                    />
+                    </div>
 
-                    <label>Responsável:</label>
+                    <div className="gradeCamposTarefa">
 
-                    <select
-                        value={responsavel}
-                        onChange={e => setResponsavel(e.target.value)}
-                        required
-                    >
+                        <div className="campoFormulario">
 
-                        <option value="">
-                            Selecione um responsável
-                        </option>
+                            <label htmlFor="preco">Preço</label>
 
-                        {responsaveis.map(item => (
+                            <input
+                                id="preco"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                placeholder="Ex: 150.00"
+                                value={preco}
+                                onChange={e => setPreco(e.target.value)}
+                            />
 
-                            <option key={item.id} value={item.id}>
-                                {item.nome}
-                            </option>
+                        </div>
 
-                        ))}
+                        <div className="campoFormulario">
 
-                    </select>
+                            <label htmlFor="prioridade">Prioridade *</label>
 
-                    <button
-                        type="submit"
-                        disabled={carregando || responsaveis.length === 0}
-                    >
-                        {carregando ? "Salvando..." : "Salvar"}
-                    </button>
+                            <select
+                                id="prioridade"
+                                value={prioridade}
+                                onChange={e => setPrioridade(e.target.value)}
+                                required
+                            >
+
+                                <option value="">Selecione a prioridade</option>
+                                <option value="ALTA">Alta</option>
+                                <option value="MÉDIA">Média</option>
+                                <option value="BAIXA">Baixa</option>
+
+                            </select>
+
+                        </div>
+
+                        <div className="campoFormulario">
+
+                            <label htmlFor="dataLimite">Data limite</label>
+
+                            <input
+                                id="dataLimite"
+                                type="date"
+                                value={dataLimite}
+                                onChange={e => setDataLimite(e.target.value)}
+                            />
+
+                        </div>
+
+                        <div className="campoFormulario">
+
+                            <label htmlFor="responsavel">Responsável *</label>
+
+                            <select
+                                id="responsavel"
+                                value={responsavel}
+                                onChange={e => setResponsavel(e.target.value)}
+                                required
+                            >
+
+                                <option value="">
+                                    Selecione um responsável
+                                </option>
+
+                                {responsaveis.map(item => (
+
+                                    <option key={item.id} value={item.id}>
+                                        {item.nome}
+                                    </option>
+
+                                ))}
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <p className="observacaoCampos">
+                        * Campos obrigatórios.
+                    </p>
+
+                    <div className="acoesFormularioTarefa">
+
+                        <button
+                            type="button"
+                            className="btnCancelarTarefa"
+                            onClick={() => navigate("/tarefas")}
+                        >
+                            Cancelar
+                        </button>
+
+                        <button
+                            type="submit"
+                            className="btnSalvarTarefa"
+                            disabled={carregando || responsaveis.length === 0}
+                        >
+                            {carregando ? "Salvando..." : "Salvar tarefa"}
+                        </button>
+
+                    </div>
 
                 </form>
-
-                <div>
-
-                    <p>{titulo}</p>
-                    <p>{descricao}</p>
-                    <p>{observacao}</p>
-                    <p>{preco}</p>
-                    <p>{prioridade}</p>
-                    <p>{dataLimite}</p>
-
-                </div>
 
             </div>
 

@@ -1,11 +1,5 @@
-
 import { useState, useEffect } from "react";
-import {
-    useParams,
-    useLocation,
-    useNavigate,
-    Link
-} from "react-router-dom";
+import {useParams, useLocation, useNavigate, Link} from "react-router-dom";
 
 import api from "../../services/api";
 import "./editarResponsavel.css";
@@ -13,31 +7,23 @@ import "./editarResponsavel.css";
 export function EditarResponsavel() {
 
     const { id } = useParams();
-
     const location = useLocation();
-
     const navigate = useNavigate();
 
-    // Recupera os dados enviados pela listagem
     const responsavel = location.state?.responsavel;
 
-    // Estados dos campos
     const [nome, setNome] = useState(responsavel?.nome || '');
     const [email, setEmail] = useState(responsavel?.email || '');
     const [telefone, setTelefone] = useState(responsavel?.telefone || '');
     const [cargo, setCargo] = useState(responsavel?.cargo || '');
     const [status, setStatus] = useState(responsavel?.status || '');
-    const [departamento, setDepartamento] = useState(
-        responsavel?.departamento || ''
-    );
+    const [departamento, setDepartamento] = useState(responsavel?.departamento || '');
 
-    // Senha opcional para alteração
     const [senha, setSenha] = useState('');
     const [confirmarSenha, setConfirmarSenha] = useState('');
 
     const [carregando, setCarregando] = useState(false);
 
-    // Configuração do cabeçalho de autenticação
     const obterHeader = () => {
 
         const tokenLogin = localStorage.getItem('token');
@@ -51,7 +37,6 @@ export function EditarResponsavel() {
         };
     };
 
-    // Validação do token
     useEffect(() => {
 
         const tokenLogin = localStorage.getItem('token');
@@ -63,7 +48,6 @@ export function EditarResponsavel() {
 
     }, [navigate]);
 
-    // Método para atualizar responsável
     const atualizarResponsavel = async (e) => {
 
         e.preventDefault();
@@ -101,23 +85,15 @@ export function EditarResponsavel() {
 
             };
 
-            // Só envia a senha se o usuário desejar alterá-la
             if (senha) {
                 dados.senha = senha;
             }
 
-            const resposta = await api.put(
-                `/responsaveis/${id}`,
-                dados,
-                header
-            );
+            const resposta = await api.put(`/responsaveis/${id}`, dados, header);
 
             console.log("Sucesso:", resposta.data);
 
-            alert(
-                resposta.data.mensagem ||
-                "Responsável atualizado com sucesso!"
-            );
+            alert( resposta.data.mensagem || "Responsável atualizado com sucesso!");
 
             navigate("/responsaveis");
 
@@ -125,10 +101,7 @@ export function EditarResponsavel() {
 
             console.error("Erro ao atualizar responsável:", error);
 
-            alert(
-                error.response?.data?.mensagem ||
-                "Não foi possível atualizar o responsável."
-            );
+            alert( error.response?.data?.mensagem ||"Não foi possível atualizar o responsável." );
 
         } finally {
 
@@ -137,23 +110,25 @@ export function EditarResponsavel() {
         }
     };
 
-    // Verifica se os dados foram recebidos
     if (!responsavel) {
 
         return (
+            <section className="sectionEditarResponsavel">
 
-            <section>
+                <header className="headerEditarResponsavel">
+                    <h1>Editar Responsável</h1>
+                    <p>Não foi possível carregar os dados do responsável.</p>
+                </header>
 
-                <h1>Editar Responsável</h1>
+                <div className="cardEditarResponsavel mensagemEditarResponsavel">
+                    <p>Os dados não foram recebidos pela navegação.</p>
 
-                <p>Não foi possível carregar os dados do responsável.</p>
-
-                <Link to="/responsaveis">
-                    Voltar para responsáveis
-                </Link>
+                    <Link to="/responsaveis" className="botaoVoltarEditarResponsavel">
+                        Voltar para responsáveis
+                    </Link>
+                </div>
 
             </section>
-
         );
     }
 
@@ -161,116 +136,174 @@ export function EditarResponsavel() {
 
         <section className="sectionEditarResponsavel">
 
-            <header>
-                <h1>Editar Responsável</h1>
+            <header className="headerEditarResponsavel">
+                <div>
+                    <h1>Editar Responsável</h1>
+                    <p>Atualize as informações do responsável cadastrado.</p>
+                </div>
             </header>
 
-            <div>
+            <div className="cardEditarResponsavel">
 
                 <form onSubmit={atualizarResponsavel}>
 
-                    <label>Nome:</label>
+                    <div className="grupoCamposEditarResponsavel">
 
-                    <input
-                        type="text"
-                        value={nome}
-                        onChange={e => setNome(e.target.value)}
-                        required
-                    />
+                        <h2>Informações pessoais</h2>
 
-                    <label>E-mail:</label>
+                        <div className="gradeEditarResponsavel">
 
-                    <input
-                        type="email"
-                        value={email}
-                        onChange={e => setEmail(e.target.value)}
-                        required
-                    />
+                            <div className="campoEditarResponsavel campoEditarResponsavelCompleto">
+                                <label>Nome completo *</label>
+                                <input
+                                    type="text"
+                                    placeholder="Informe o nome completo"
+                                    value={nome}
+                                    onChange={e => setNome(e.target.value)}
+                                    required
+                                />
+                            </div>
 
-                    <label>Telefone:</label>
+                            <div className="campoEditarResponsavel">
+                                <label>E-mail *</label>
+                                <input
+                                    type="email"
+                                    placeholder="Informe o e-mail"
+                                    value={email}
+                                    onChange={e => setEmail(e.target.value)}
+                                    required
+                                />
+                            </div>
 
-                    <input
-                        type="text"
-                        value={telefone}
-                        onChange={e => setTelefone(e.target.value)}
-                    />
+                            <div className="campoEditarResponsavel">
+                                <label>Telefone</label>
+                                <input
+                                    type="text"
+                                    placeholder="Informe o telefone"
+                                    value={telefone}
+                                    onChange={e => setTelefone(e.target.value)}
+                                />
+                            </div>
 
-                    <label>Cargo:</label>
+                        </div>
 
-                    <select
-                        value={cargo}
-                        onChange={e => setCargo(e.target.value)}
-                    >
-                        <option value="">Selecione um cargo</option>
-                        <option value="DEV_BACKEND">Desenvolvedor Backend</option>
-                        <option value="DEV_FRONTEND">Desenvolvedor Frontend</option>
-                        <option value="MANAGER">Gerente</option>
-                        <option value="QA">QA</option>
-                        <option value="OUTRO">Outro</option>
-                    </select>
+                    </div>
 
-                    <label>Status:</label>
+                    <div className="grupoCamposEditarResponsavel">
 
-                    <select
-                        value={status}
-                        onChange={e => setStatus(e.target.value)}
-                    >
-                        <option value="">Selecione o status</option>
-                        <option value="ATIVO">Ativo</option>
-                        <option value="INATIVO">Inativo</option>
-                    </select>
+                        <h2>Informações profissionais</h2>
 
-                    <label>Departamento:</label>
+                        <div className="gradeEditarResponsavel">
 
-                    <select
-                        value={departamento}
-                        onChange={e => setDepartamento(e.target.value)}
-                    >
-                        <option value="">Selecione o departamento</option>
-                        <option value="TI">TI</option>
-                        <option value="FINANCEIRO">Financeiro</option>
-                        <option value="RH">Recursos Humanos</option>
-                        <option value="ADMINISTRATIVO">Administrativo</option>
-                        <option value="OUTRO">Outro</option>
-                    </select>
+                            <div className="campoEditarResponsavel">
+                                <label>Cargo</label>
+                                <select
+                                    value={cargo}
+                                    onChange={e => setCargo(e.target.value)}
+                                >
+                                    <option value="">Selecione um cargo</option>
+                                    <option value="DEV_BACKEND">Desenvolvedor Backend</option>
+                                    <option value="DEV_FRONTEND">Desenvolvedor Frontend</option>
+                                    <option value="MANAGER">Gerente</option>
+                                    <option value="QA">QA</option>
+                                    <option value="OUTRO">Outro</option>
+                                </select>
+                            </div>
 
-                    <h3>Alterar senha</h3>
+                            <div className="campoEditarResponsavel">
+                                <label>Departamento</label>
+                                <select
+                                    value={departamento}
+                                    onChange={e => setDepartamento(e.target.value)}
+                                >
+                                    <option value="">Selecione o departamento</option>
+                                    <option value="TI">TI</option>
+                                    <option value="FINANCEIRO">Financeiro</option>
+                                    <option value="RH">Recursos Humanos</option>
+                                    <option value="ADMINISTRATIVO">Administrativo</option>
+                                    <option value="OUTRO">Outro</option>
+                                </select>
+                            </div>
 
-                    <p>
-                        Deixe os campos abaixo vazios caso não queira
-                        alterar a senha atual.
-                    </p>
+                            <div className="campoEditarResponsavel">
+                                <label>Status</label>
+                                <select
+                                    value={status}
+                                    onChange={e => setStatus(e.target.value)}
+                                >
+                                    <option value="">Selecione o status</option>
+                                    <option value="ATIVO">Ativo</option>
+                                    <option value="INATIVO">Inativo</option>
+                                </select>
+                            </div>
 
-                    <label>Nova senha:</label>
+                        </div>
 
-                    <input
-                        type="password"
-                        value={senha}
-                        onChange={e => setSenha(e.target.value)}
-                    />
+                    </div>
 
-                    <label>Confirmar nova senha:</label>
+                    <div className="grupoCamposEditarResponsavel grupoSenhaResponsavel">
 
-                    <input
-                        type="password"
-                        value={confirmarSenha}
-                        onChange={e => setConfirmarSenha(e.target.value)}
-                    />
+                        <h2>Alterar senha</h2>
 
-                    <button
-                        type="submit"
-                        disabled={carregando}
-                    >
-                        {carregando ? "Salvando..." : "Salvar alterações"}
-                    </button>
+                        <p>
+                            Preencha os campos abaixo somente se desejar
+                            alterar a senha atual.
+                        </p>
+
+                        <div className="gradeEditarResponsavel">
+
+                            <div className="campoEditarResponsavel">
+                                <label>Nova senha</label>
+                                <input
+                                    type="password"
+                                    placeholder="Informe a nova senha"
+                                    value={senha}
+                                    onChange={e => setSenha(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="campoEditarResponsavel">
+                                <label>Confirmar nova senha</label>
+                                <input
+                                    type="password"
+                                    placeholder="Confirme a nova senha"
+                                    value={confirmarSenha}
+                                    onChange={e => setConfirmarSenha(e.target.value)}
+                                />
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div className="acoesEditarResponsavel">
+
+                        <button
+                            type="button"
+                            className="botaoCancelarEditarResponsavel"
+                            onClick={() => navigate("/responsaveis")}
+                            disabled={carregando}
+                        >
+                            Cancelar
+                        </button>
+
+                        <button
+                            type="submit"
+                            className="botaoSalvarEditarResponsavel"
+                            disabled={carregando}
+                        >
+                            {carregando ? "Salvando..." : "Salvar alterações"}
+                        </button>
+
+                    </div>
 
                 </form>
 
             </div>
 
-            <Link to="/responsaveis">
-                Voltar
-            </Link>
+            <p className="legendaEditarResponsavel">
+                * Campos obrigatórios
+            </p>
 
         </section>
     );

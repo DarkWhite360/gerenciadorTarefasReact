@@ -10,7 +10,6 @@ export function Responsaveis() {
 
     const navigate = useNavigate();
 
-    // Configuração do cabeçalho de autenticação
     const obterHeader = () => {
 
         const tokenLogin = localStorage.getItem('token');
@@ -24,7 +23,6 @@ export function Responsaveis() {
         };
     };
 
-    // Método para listar responsáveis
     const buscarResponsaveis = async () => {
 
         try {
@@ -33,6 +31,7 @@ export function Responsaveis() {
 
             if (!header) {
                 alert("Sessão expirada. Faça login novamente.");
+                navigate("/login");
                 return;
             }
 
@@ -40,29 +39,18 @@ export function Responsaveis() {
 
             setResponsaveis(resposta.data);
 
-            console.log("Responsáveis:", resposta.data);
-
         } catch (error) {
 
             console.error("Erro ao buscar responsáveis:", error);
 
             if (error.response?.status === 404) {
-
                 setResponsaveis([]);
-
             } else {
-
-                alert(
-                    error.response?.data?.mensagem ||
-                    "Não foi possível carregar os responsáveis."
-                );
-
+                alert( error.response?.data?.mensagem ||"Não foi possível carregar os responsáveis.");
             }
 
         } finally {
-
             setCarregando(false);
-
         }
     };
 
@@ -91,7 +79,6 @@ export function Responsaveis() {
 
             alert(resposta.data.mensagem);
 
-            // Atualiza a listagem sem realizar outra consulta
             setResponsaveis(responsaveisAtuais =>
                 responsaveisAtuais.filter(item => item.id !== id)
             );
@@ -100,125 +87,166 @@ export function Responsaveis() {
 
             console.error("Erro ao excluir responsável:", error);
 
-            alert(
-                error.response?.data?.mensagem ||
-                "Não foi possível excluir o responsável."
-            );
+            alert(error.response?.data?.mensagem || "Não foi possível excluir o responsável.");
 
         }
     };
 
-    // Executa a busca ao abrir a página
     useEffect(() => {
         buscarResponsaveis();
     }, []);
+
+    const obterClasseStatus = (status) => {
+
+        switch (status) {
+            case 'ATIVO':
+                return 'statusAtivo';
+
+            case 'INATIVO':
+                return 'statusInativo';
+
+            default:
+                return 'statusIndefinido';
+        }
+    };
 
     return (
 
         <section className="sectionResponsaveis">
 
-            <header>
-                <h1>Responsáveis</h1>
-            </header>
+            <header className="headerResponsaveis">
 
-            <Link to="/cadastrarResponsavel">
-                [CADASTRAR RESPONSÁVEL]
-            </Link>
+                <div>
+                    <h1>Responsáveis</h1>
+                    <p>Gerencie os responsáveis cadastrados no sistema.</p>
+                </div>
+
+                <Link
+                    to="/cadastrarResponsavel"
+                    className="btnCadastrarResponsavel"
+                >
+                    + Novo responsável
+                </Link>
+
+            </header>
 
             {carregando ? (
 
-                <p>Carregando responsáveis...</p>
+                <p className="carregandoResponsaveis">
+                    Carregando responsáveis...
+                </p>
 
             ) : (
 
-                <table className="tableResponsaveis">
+                <div className="containerTabelaResponsaveis">
 
-                    <thead>
+                    <table className="tableResponsaveis">
 
-                        <tr>
-                            <th>#</th>
-                            <th>Nome</th>
-                            <th>E-mail</th>
-                            <th>Telefone</th>
-                            <th>Cargo</th>
-                            <th>Status</th>
-                            <th>Departamento</th>
-                            <th>Tarefas</th>
-                            <th>AÇÃO</th>
-                        </tr>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Telefone</th>
+                                <th>Cargo</th>
+                                <th>Status</th>
+                                <th>Departamento</th>
+                                <th>Tarefas</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
 
-                    </thead>
+                        <tbody>
 
-                    <tbody>
+                            {responsaveis.length > 0 ? (
 
-                        {responsaveis.length > 0 ? (
+                                responsaveis.map(item => (
 
-                            responsaveis.map(item => (
+                                    <tr key={item.id}>
 
-                                <tr key={item.id}>
+                                        <td className="colunaId">
+                                            {item.id}
+                                        </td>
 
-                                    <td>{item.id}</td>
+                                        <td className="colunaNome">
+                                            {item.nome}
+                                        </td>
 
-                                    <td>{item.nome}</td>
+                                        <td>{item.email}</td>
 
-                                    <td>{item.email}</td>
+                                        <td>
+                                            {item.telefone || "Não informado"}
+                                        </td>
 
-                                    <td>{item.telefone || "Não informado"}</td>
+                                        <td>
+                                            {item.cargo || "Não informado"}
+                                        </td>
 
-                                    <td>{item.cargo || "Não informado"}</td>
+                                        <td>
+                                            <span className={`badgeResponsavel ${obterClasseStatus(item.status)}`}>
+                                                {item.status || "Não informado"}
+                                            </span>
+                                        </td>
 
-                                    <td>{item.status || "Não informado"}</td>
+                                        <td>
+                                            {item.departamento || "Não informado"}
+                                        </td>
 
-                                    <td>{item.departamento || "Não informado"}</td>
+                                        <td className="colunaTarefas">
+                                            {item.tarefas?.length || 0}
+                                        </td>
 
-                                    <td>{item.tarefas?.length || 0}</td>
+                                        <td>
 
-                                    <td>
+                                            <div className="acoesResponsavel">
 
-                                        <Link
-                                            to={`/detalheResponsavel/${item.id}`}
-                                            state={{ responsavel: item }}
-                                        >
-                                            [VISUALIZAR]
-                                        </Link>
+                                                <Link
+                                                    to={`/detalheResponsavel/${item.id}`}
+                                                    state={{ responsavel: item }}
+                                                    className="btnVisualizarResponsavel"
+                                                >
+                                                    Visualizar
+                                                </Link>
 
-                                        {" "}
+                                                <Link
+                                                    to={`/editarResponsavel/${item.id}`}
+                                                    state={{ responsavel: item }}
+                                                    className="btnEditarResponsavel"
+                                                >
+                                                    Editar
+                                                </Link>
 
-                                        <Link
-                                            to={`/editarResponsavel/${item.id}`}
-                                            state={{ responsavel: item }}
-                                        >
-                                            [EDITAR]
-                                        </Link>
+                                                <button
+                                                    type="button"
+                                                    className="btnExcluirResponsavel"
+                                                    onClick={() => excluirResponsavel(item.id)}
+                                                >
+                                                    Excluir
+                                                </button>
 
-                                        {" "}
+                                            </div>
 
-                                        <button
-                                            type="button"
-                                            onClick={() => excluirResponsavel(item.id)}
-                                        >
-                                            [EXCLUIR]
-                                        </button>
+                                        </td>
 
+                                    </tr>
+
+                                ))
+
+                            ) : (
+
+                                <tr>
+                                    <td colSpan="9" className="mensagemSemResponsaveis">
+                                        Nenhum responsável encontrado.
                                     </td>
                                 </tr>
 
+                            )}
 
-                            ))
+                        </tbody>
 
-                        ) : (
+                    </table>
 
-                            <tr>
-                                <td colSpan="9">
-                                    Nenhum responsável encontrado.
-                                </td>
-                            </tr>
-
-                        )}
-
-                    </tbody>
-
-                </table>
+                </div>
 
             )}
 

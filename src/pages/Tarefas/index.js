@@ -9,7 +9,6 @@ export function Tarefas() {
     const [tarefas, setTarefas] = useState([]);
     const [excluindo, setExcluindo] = useState(null);
 
-    // Configuração do cabeçalho de autenticação
     const obterHeader = () => {
         const tokenLogin = localStorage.getItem('token');
 
@@ -22,15 +21,12 @@ export function Tarefas() {
         };
     };
 
-    // Método para listar tarefas
     const buscarTarefa = async () => {
         try {
-
             const header = obterHeader();
             if (!header) return;
 
             const resposta = await api.get("/tarefas", header);
-
             setTarefas(resposta.data);
 
         } catch (error) {
@@ -41,7 +37,6 @@ export function Tarefas() {
         }
     };
 
-    // Método para excluir tarefa
     const excluirTarefa = async (id) => {
 
         const confirmar = window.confirm(
@@ -51,35 +46,23 @@ export function Tarefas() {
         if (!confirmar) return;
 
         try {
-
             const header = obterHeader();
             if (!header) return;
 
             setExcluindo(id);
 
-            const resposta = await api.delete(
-                `/tarefas/${id}`,
-                header
-            );
+            const resposta = await api.delete(`/tarefas/${id}`, header);
 
             alert(resposta.data.mensagem);
 
-            // Atualiza a listagem sem precisar fazer outra requisição
             setTarefas(tarefasAtuais =>
                 tarefasAtuais.filter(item => item.id !== id)
             );
 
         } catch (error) {
+            console.log( "Erro ao excluir tarefa: ", error.response?.data?.mensagem || error.message);
 
-            console.log(
-                "Erro ao excluir tarefa: ",
-                error.response?.data?.mensagem || error.message
-            );
-
-            alert(
-                error.response?.data?.mensagem ||
-                "Não foi possível excluir a tarefa."
-            );
+            alert( error.response?.data?.mensagem || "Não foi possível excluir a tarefa.");
 
         } finally {
             setExcluindo(null);
@@ -90,90 +73,126 @@ export function Tarefas() {
         buscarTarefa();
     }, []);
 
+    const obterClasseStatus = (status) => {
+        switch (status) {
+            case 'CONCLUIDO':
+                return 'statusConcluido';
+            case 'EM_ANDAMENTO':
+                return 'statusAndamento';
+            case 'PENDENTE':
+                return 'statusPendente';
+            default:
+                return '';
+        }
+    };
+
     return (
-        <section className='sectionTarefas'>
+        <section className="sectionTarefas">
 
-            <h1>Tarefas</h1>
+            <header className="headerTarefas">
+                <div>
+                    <h1>Tarefas</h1>
+                    <p>Gerencie e acompanhe suas tarefas cadastradas.</p>
+                </div>
 
-            <Link to="/cadastrarTarefa">
-                [CADASTRAR TAREFA]
-            </Link>
+                <Link
+                    to="/cadastrarTarefa"
+                    className="btnCadastrarTarefa"
+                >
+                    + Nova tarefa
+                </Link>
+            </header>
 
-            <table className='tableTarefas'>
+            <div className="containerTabelaTarefas">
 
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Tarefa</th>
-                        <th>RESPONSÁVEL</th>
-                        <th>STATUS</th>
-                        <th>AÇÃO</th>
-                    </tr>
-                </thead>
+                <table className="tableTarefas">
 
-                <tbody>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Tarefa</th>
+                            <th>Responsável</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
 
-                    {tarefas.length > 0 ? (
+                    <tbody>
 
-                        tarefas.map((item) => {
+                        {tarefas.length > 0 ? (
 
-                            return (
+                            tarefas.map((item) => (
+
                                 <tr key={item.id}>
 
-                                    <td>{item.id}</td>
+                                    <td className="colunaId">{item.id}</td>
 
-                                    <td>{item.titulo}</td>
+                                    <td className="colunaTitulo">
+                                        {item.titulo}
+                                    </td>
 
                                     <td>
                                         {item.responsavel?.nome || "Não informado"}
                                     </td>
 
-                                    <td>{item.status}</td>
+                                    <td>
+                                        <span className={`badgeStatus ${obterClasseStatus(item.status)}`}>
+                                            {item.status?.replace('_', ' ') || "Não informado"}
+                                        </span>
+                                    </td>
 
                                     <td>
+                                        <div className="acoesTarefa">
 
-                                        <Link to={`/detalheTarefa/${item.id}`} state={{ tarefa: item }}>
-                                            [VISUALIZAR]
-                                        </Link>
+                                            <Link
+                                                to={`/detalheTarefa/${item.id}`}
+                                                state={{ tarefa: item }}
+                                                className="btnVisualizar"
+                                            >
+                                                Visualizar
+                                            </Link>
 
-                                        {" "}
+                                            <Link
+                                                to={`/editarTarefa/${item.id}`}
+                                                state={{ tarefa: item }}
+                                                className="btnEditar"
+                                            >
+                                                Editar
+                                            </Link>
 
-                                        <Link to={`/editarTarefa/${item.id}`} state={{ tarefa: item }}>
-                                            [EDITAR]
-                                        </Link>
+                                            <button
+                                                type="button"
+                                                className="btnExcluir"
+                                                onClick={() => excluirTarefa(item.id)}
+                                                disabled={excluindo === item.id}
+                                            >
+                                                {excluindo === item.id
+                                                    ? "Excluindo..."
+                                                    : "Excluir"}
+                                            </button>
 
-                                        {" "}
-
-                                        <button
-                                            type="button"
-                                            onClick={() => excluirTarefa(item.id)}
-                                            disabled={excluindo === item.id}
-                                        >
-                                            {excluindo === item.id
-                                                ? "EXCLUINDO..."
-                                                : "[EXCLUIR]"}
-                                        </button>
-
+                                        </div>
                                     </td>
 
                                 </tr>
-                            );
 
-                        })
+                            ))
 
-                    ) : (
+                        ) : (
 
-                        <tr>
-                            <td colSpan="5">
-                                Nenhuma tarefa encontrada.
-                            </td>
-                        </tr>
+                            <tr>
+                                <td colSpan="5" className="mensagemSemTarefas">
+                                    Nenhuma tarefa encontrada.
+                                </td>
+                            </tr>
 
-                    )}
+                        )}
 
-                </tbody>
+                    </tbody>
 
-            </table>
+                </table>
+
+            </div>
 
         </section>
     );

@@ -18,6 +18,7 @@ import { CadastrarResponsavel } from './pages/CadastrarResponsaveis/cadastrarRes
 import { DetalheResponsavel } from './pages/DetalheResponsavel/detalheResponsavel';
 import { EditarResponsavel } from './pages/EditarResponsavel/editarResponsavel';
 
+
 function Home({ onLogout }) {
     return (
 
@@ -42,6 +43,7 @@ function Home({ onLogout }) {
                     <Route path='/detalheResponsavel/:id' element={<DetalheResponsavel />}/>
                     <Route path='/editarResponsavel/:id' element={<EditarResponsavel />}/>
 
+                    
                 </Routes>
             </main>
 

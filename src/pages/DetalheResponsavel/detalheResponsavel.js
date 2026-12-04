@@ -1,4 +1,3 @@
-
 import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 import { useEffect } from "react";
 import "./detalheResponsavel.css";
@@ -6,15 +5,11 @@ import "./detalheResponsavel.css";
 export function DetalheResponsavel() {
 
     const { id } = useParams();
-
     const location = useLocation();
-
     const navigate = useNavigate();
 
-    // Recupera os dados enviados pela listagem
     const responsavel = location.state?.responsavel;
 
-    // Validação do token
     useEffect(() => {
 
         const tokenLogin = localStorage.getItem('token');
@@ -26,111 +21,199 @@ export function DetalheResponsavel() {
 
     }, [navigate]);
 
-    // Verifica se os dados foram recebidos
     if (!responsavel) {
 
         return (
+            <section className="sectionDetalheResponsavel">
 
-            <section>
-
-                <header>
+                <header className="headerDetalheResponsavel">
                     <h1>Detalhes do Responsável</h1>
+                    <p>Não foi possível carregar os dados do responsável.</p>
                 </header>
 
-                <p>Não foi possível carregar os dados do responsável.</p>
+                <div className="cardDetalheResponsavel">
+                    <p>Os dados não foram recebidos pela navegação.</p>
 
-                <Link to="/responsaveis">
-                    Voltar para responsáveis
-                </Link>
+                    <Link
+                        to="/responsaveis"
+                        className="botaoVoltarDetalheResponsavel"
+                    >
+                        Voltar para responsáveis
+                    </Link>
+                </div>
 
             </section>
-
         );
     }
+
+    const formatarValor = (valor) => {
+
+        if (!valor) return "Não informado";
+
+        const valores = {
+            DEV_BACKEND: "Desenvolvedor Backend",
+            DEV_FRONTEND: "Desenvolvedor Frontend",
+            MANAGER: "Gerente",
+            QA: "QA",
+            OUTRO: "Outro",
+            ATIVO: "Ativo",
+            INATIVO: "Inativo",
+            TI: "TI",
+            FINANCEIRO: "Financeiro",
+            RH: "Recursos Humanos",
+            ADMINISTRATIVO: "Administrativo"
+        };
+
+        return valores[valor] || valor;
+    };
+
+    const statusClasse = responsavel.status === "ATIVO"
+        ? "statusAtivoDetalheResponsavel"
+        : responsavel.status === "INATIVO"
+            ? "statusInativoDetalheResponsavel"
+            : "";
 
     return (
 
         <section className="sectionDetalheResponsavel">
 
-            <header>
-                <h1>{responsavel.nome}</h1>
+            <header className="headerDetalheResponsavel">
+                <div>
+                    <h1>Detalhes do Responsável</h1>
+                    <p>Visualize as informações do responsável cadastrado.</p>
+                </div>
+
+                <Link
+                    to="/responsaveis"
+                    className="botaoVoltarDetalheResponsavel"
+                >
+                    Voltar
+                </Link>
             </header>
 
-            <div>
+            <div className="cardDetalheResponsavel">
 
-                <p>
-                    <strong>ID:</strong> {id}
-                </p>
+                <div className="tituloCardResponsavel">
+                    <div>
+                        <span className="identificadorResponsavel">
+                            Responsável #{id}
+                        </span>
 
-                <p>
-                    <strong>Nome:</strong> {responsavel.nome}
-                </p>
+                        <h2>{responsavel.nome}</h2>
+                    </div>
 
-                <p>
-                    <strong>E-mail:</strong> {responsavel.email}
-                </p>
+                    <span className={`badgeStatusResponsavel ${statusClasse}`}>
+                        {formatarValor(responsavel.status)}
+                    </span>
+                </div>
 
-                <p>
-                    <strong>Telefone:</strong> {
-                        responsavel.telefone || "Não informado"
-                    }
-                </p>
+                <div className="gradeDetalheResponsavel">
 
-                <p>
-                    <strong>Cargo:</strong> {
-                        responsavel.cargo || "Não informado"
-                    }
-                </p>
+                    <div className="campoDetalheResponsavel">
+                        <span>ID</span>
+                        <p>{id}</p>
+                    </div>
 
-                <p>
-                    <strong>Status:</strong> {
-                        responsavel.status || "Não informado"
-                    }
-                </p>
+                    <div className="campoDetalheResponsavel">
+                        <span>Nome completo</span>
+                        <p>{responsavel.nome}</p>
+                    </div>
 
-                <p>
-                    <strong>Departamento:</strong> {
-                        responsavel.departamento || "Não informado"
-                    }
-                </p>
+                    <div className="campoDetalheResponsavel">
+                        <span>E-mail</span>
+                        <p>{responsavel.email}</p>
+                    </div>
 
-                <h2>Tarefas associadas</h2>
+                    <div className="campoDetalheResponsavel">
+                        <span>Telefone</span>
+                        <p>{responsavel.telefone || "Não informado"}</p>
+                    </div>
 
-                {responsavel.tarefas?.length > 0 ? (
+                    <div className="campoDetalheResponsavel">
+                        <span>Cargo</span>
+                        <p>{formatarValor(responsavel.cargo)}</p>
+                    </div>
 
-                    <ul>
+                    <div className="campoDetalheResponsavel">
+                        <span>Departamento</span>
+                        <p>{formatarValor(responsavel.departamento)}</p>
+                    </div>
 
-                        {responsavel.tarefas.map(item => (
+                </div>
 
-                            <li key={item.id}>
+                <div className="secaoTarefasResponsavel">
 
-                                <p>
-                                    <strong>Tarefa:</strong> {item.titulo}
-                                </p>
+                    <div className="cabecalhoTarefasResponsavel">
+                        <h2>Tarefas associadas</h2>
 
-                                <p>
-                                    <strong>Status:</strong> {item.status}
-                                </p>
+                        <span className="contadorTarefasResponsavel">
+                            {responsavel.tarefas?.length || 0} tarefa(s)
+                        </span>
+                    </div>
 
-                            </li>
+                    {responsavel.tarefas?.length > 0 ? (
 
-                        ))}
+                        <div className="listaTarefasResponsavel">
 
-                    </ul>
+                            {responsavel.tarefas.map(item => (
 
-                ) : (
+                                <div className="itemTarefaResponsavel" key={item.id}>
 
-                    <p>Este responsável não possui tarefas associadas.</p>
+                                    <div>
+                                        <span className="tituloTarefaResponsavel">
+                                            {item.titulo}
+                                        </span>
 
-                )}
+                                        <span className="idTarefaResponsavel">
+                                            Tarefa #{item.id}
+                                        </span>
+                                    </div>
+
+                                    <span className={`badgeStatusTarefaResponsavel ${
+                                        item.status === "CONCLUIDO"
+                                            ? "tarefaConcluidaResponsavel"
+                                            : item.status === "EM_ANDAMENTO"
+                                                ? "tarefaAndamentoResponsavel"
+                                                : "tarefaPendenteResponsavel"
+                                    }`}>
+                                        {formatarValor(item.status)}
+                                    </span>
+
+                                </div>
+
+                            ))}
+
+                        </div>
+
+                    ) : (
+
+                        <p className="semTarefasResponsavel">Este responsável não possui tarefas associadas.</p>
+
+                    )}
+
+                </div>
+
+                <div className="acoesDetalheResponsavel">
+
+                    <Link
+                        to={`/responsaveis/editar/${id}`}
+                        state={{ responsavel }}
+                        className="botaoEditarDetalheResponsavel"
+                    >
+                        Editar responsável
+                    </Link>
+
+                    <Link
+                        to="/responsaveis"
+                        className="linkVoltarDetalheResponsavel"
+                    >
+                        Voltar para lista
+                    </Link>
+
+                </div>
 
             </div>
 
-            <Link to="/responsaveis">
-                Voltar
-            </Link>
-
         </section>
-
     );
 }
