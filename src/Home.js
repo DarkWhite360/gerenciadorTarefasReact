@@ -14,6 +14,9 @@ import { DetalheTarefa } from './pages/DetalheTarefa';
 import { EditarTarefa } from './pages/EditarTarefa';
 import { CadastrarTarefa } from './pages/CadastrarTarefas';
 
+import { CadastrarResponsavel } from './pages/CadastrarResponsaveis/cadastrarResponsavel';
+import { DetalheResponsavel } from './pages/DetalheResponsavel/detalheResponsavel';
+import { EditarResponsavel } from './pages/EditarResponsavel/editarResponsavel';
 
 function Home({ onLogout }) {
     return (
@@ -24,7 +27,7 @@ function Home({ onLogout }) {
 
             <main className='mainApp'>
                 <Routes>
-                    <Route path="/" element={<Principal/>}/>
+                    <Route path="/" element={<Principal />} />
                     <Route path='/tarefas' element={<Tarefas />} />
                     <Route path='/responsaveis' element={<Responsaveis />} />
                     <Route path='/perfil' element={<Perfil onLogout={onLogout} />} />
@@ -33,6 +36,11 @@ function Home({ onLogout }) {
                     <Route path='/detalheTarefa/:id' element={<DetalheTarefa />} />
                     <Route path='/editarTarefa/:id' element={<EditarTarefa />} />
                     <Route path='/excluirTarefa/:id' element={<Principal />} />
+
+
+                    <Route path='/cadastrarResponsavel' element={<CadastrarResponsavel />}/>
+                    <Route path='/detalheResponsavel/:id' element={<DetalheResponsavel />}/>
+                    <Route path='/editarResponsavel/:id' element={<EditarResponsavel />}/>
 
                 </Routes>
             </main>

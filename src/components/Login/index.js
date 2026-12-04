@@ -4,8 +4,8 @@ import api from "../../services/api";
 
 export function Login( {onLoginSucess}) {
     
-    const [email, setEmail] = useState('marcos@gamil.com');
-    const [senha, setSenha] = useState('54321');
+    const [email, setEmail] = useState('antonio@gmail.com');
+    const [senha, setSenha] = useState('123456');
 
     const autenticar = async(e)=>{
         e.preventDefault();

@@ -1,48 +1,105 @@
-import { useParams } from "react-router-dom";
-import { useState, useEffect } from "react";
-import api from '../../services/api';
-import "./index.css"
+
+import { useParams, useLocation, Link, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import "./index.css";
 
 export function DetalheTarefa() {
 
     const { id } = useParams();
 
-    const [tarefas, setTarefas] = useState([]);
+    const location = useLocation();
 
-    const buscarTarefa = async () => {
-        try {
+    const navigate = useNavigate();
 
-            const tokenLogin = await localStorage.getItem('token')
-            if (!tokenLogin) return;
+    // Recupera os dados recebidos pela navegação
+    const tarefa = location.state?.tarefa;
 
-            const header = {
-                headers: {
-                    Authorization: `Bearer ${tokenLogin}`
-                }
-            };
-
-            const resposta = await api.get(`/tarefas/${id}`, header);
-
-            setTarefas(resposta.data.tarefa);
-            console.log(resposta.data);
-        } catch (error) {
-            console.log("Erro ao buscar serviço: " + (error.response?.data?.mensagem || error.message));
-        } finally {
-            console.log("Busca de tarefas finalizada.");
-        }
-    }
+    // Validação do token
     useEffect(() => {
-        buscarTarefa()
-    }, []);
+
+        const tokenLogin = localStorage.getItem('token');
+
+        if (!tokenLogin) {
+            alert("Sessão expirada. Faça login novamente.");
+            navigate("/login");
+        }
+
+    }, [navigate]);
+
+    // Verifica se os dados da tarefa foram recebidos
+    if (!tarefa) {
+
+        return (
+            <section>
+
+                <header>
+                    <h1>Detalhes da Tarefa</h1>
+                </header>
+
+                <p>Não foi possível carregar os dados da tarefa.</p>
+
+                <Link to="/tarefas">
+                    Voltar para tarefas
+                </Link>
+
+            </section>
+        );
+    }
 
     return (
-        <section>
+
+        <section className="sectionDetalheTarefa">
+
             <header>
-                <h1>{tarefas.titulo}</h1>
+                <h1>{tarefa.titulo}</h1>
             </header>
-            <p>Responsavel: {tarefas.responsavel?.nome || "Nome não Informado"}</p>
-            <p>Descricao: {tarefas.responsavel?.descricao || "Descrição não Informado"}</p>
-            <p>COntinuar.....</p>
+
+            <div>
+
+                <p>
+                    <strong>ID:</strong> {id}
+                </p>
+
+                <p>
+                    <strong>Título:</strong> {tarefa.titulo}
+                </p>
+
+                <p>
+                    <strong>Descrição:</strong> {tarefa.descricao || "Não informado"}
+                </p>
+
+                <p>
+                    <strong>Observação:</strong> {tarefa.observacao || "Não informado"}
+                </p>
+
+                <p>
+                    <strong>Preço:</strong> {tarefa.preco ?? "Não informado"}
+                </p>
+
+                <p>
+                    <strong>Prioridade:</strong> {tarefa.prioridade || "Não informado"}
+                </p>
+
+                <p>
+                    <strong>Data limite:</strong> {tarefa.dataLimite || "Não informado"}
+                </p>
+
+                <p>
+                    <strong>Status:</strong> {tarefa.status || "Não informado"}
+                </p>
+
+                <p>
+                    <strong>Responsável:</strong> {
+                        tarefa.responsavel?.nome || "Nome não informado"
+                    }
+                </p>
+
+            </div>
+
+            <Link to="/tarefas">
+                Voltar
+            </Link>
+
         </section>
-    )
+    );
 }
